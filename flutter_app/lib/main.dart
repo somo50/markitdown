@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 void main() => runApp(const MarkItDownApp());
 
@@ -362,21 +363,6 @@ class _ConverterHomeState extends State<ConverterHome> {
 
 class ClipboardBridge {
   static Future<void> copy(String value) async {
-    // Imported lazily through Flutter's services clipboard API.
-    await ClipboardBridgePlatform.copy(value);
-  }
-}
-
-class ClipboardBridgePlatform {
-  static Future<void> copy(String value) async {
-    // Implemented with the standard Flutter clipboard service.
-    await ServicesClipboard.set(value);
-  }
-}
-
-class ServicesClipboard {
-  static Future<void> set(String value) async {
-    // This indirection keeps clipboard usage in one place.
     await Clipboard.setData(ClipboardData(text: value));
   }
 }
